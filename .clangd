@@ -1,0 +1,22 @@
+CompileFlags:
+  CompilationDatabase: build
+  Remove:
+    - -mcpu=*
+    - -mthumb
+    - -mfloat-abi=*
+    - -mfpu=*
+    - -flto*
+    - -fno-fat-lto-objects
+    - -fipa-pta
+    - -mno-unaligned-access
+    - --specs=*
+  Add:
+    - -xc++
+    - -include
+    - Arduino.h
+    - -DARDUINO_UNOR4_WIFI
+    - -DARDUINO_ARCH_RENESAS_UNO
+    - -DARDUINO_ARCH_RENESAS
+    - -IC:/Users/robuc/Desktop/SmokeyOTV/libraries/Servo/src
+    - -IC:/Users/robuc/Desktop/SmokeyOTV/libraries/Servo/src/renesas
+    - -Wno-unknown-warning-option
