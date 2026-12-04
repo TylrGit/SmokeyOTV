@@ -24,18 +24,25 @@ void setup() {
 
 void loop() {
 	if (!Enes100.isVisible()) {
+		Motors::stop();
 		Enes100.println("OTV not visible.");
 		return;
 	}
 
+	Motors::update();
 	Position::update();
-	SensorController::updateDist();
-
 	/*
 	 * Navigation & Mission Sequence
 	 */
-	Nav::doStep();
-	Position::print();
+	static unsigned long lastStepTime = 0;
+	const unsigned long stepInterval = 50;
+
+	if (millis() - lastStepTime >= stepInterval) {
+		lastStepTime = millis();
+		SensorController::updateDist();
+		Nav::doStep();
+		Position::print();
+	}
 }
 
 // if (Position::xArr.filled) {

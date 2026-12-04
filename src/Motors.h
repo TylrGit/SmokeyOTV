@@ -17,6 +17,11 @@ struct Motors {
     inline static MotorState leftState = STOP;
     inline static MotorState rightState = STOP;
 
+    inline static bool bursting = false;
+    inline static bool burstComplete = false;
+    inline static unsigned long burstStart = 0;
+    inline static unsigned long burstDuration = 0;
+
     static void init(
         PinPair TL,
         PinPair TR,
@@ -62,12 +67,38 @@ struct Motors {
         MotorState right,
         unsigned long duration
     ) {
-        leftSet(left);
-        rightSet(right);
+        if (bursting) return;
 
-        delay(duration);
+        leftState = left;
+        rightState = right;
+        apply();
 
+        burstStart = millis();
+        burstDuration = duration;
+        bursting = true;
+        burstComplete = false;
+    }
+
+    static void update() {
+        if (bursting && millis() - burstStart >= burstDuration) {
+            bursting = false;
+            burstComplete = true;
+            stop();
+        }
+    }
+
+    static void cancelBurst() {
+        bursting = false;
         stop();
+    }
+
+    static bool finishedBurst() {
+        if (burstComplete) {
+            burstComplete = false;
+            return true;
+        }
+
+        return false;
     }
 
 private:

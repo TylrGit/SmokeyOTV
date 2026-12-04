@@ -7,7 +7,6 @@ struct Nav {
 	inline static boolean siteUp = false;
 
 	inline static void doStep() {
-
 		// Determine to turn Up or Down
 		if (step == 0) {
 			Enes100.println("Determining starting location(s)...");
@@ -40,7 +39,7 @@ struct Nav {
 			Enes100.println("Traveling to site...");
 			// Travel forward so and so meters
 			if (siteUp) {
-				if (MotorController::forwardTo(Position::x, 1.5f, 0.2f)) {
+				if (MotorController::forwardTo(Position::x, 1.5f, 0.2f)) { // Keeps pos x constant
 					step++;
 				}
 			} else {
