@@ -1,4 +1,7 @@
+
 #pragma once
+
+#include "Clock.h"
 
 struct Motors {
     struct PinPair {
@@ -19,6 +22,7 @@ struct Motors {
 
     inline static bool bursting = false;
     inline static bool burstComplete = false;
+
     inline static unsigned long burstStart = 0;
     inline static unsigned long burstDuration = 0;
 
@@ -61,7 +65,6 @@ struct Motors {
         apply();
     }
 
-    // Run both sides for a timed burst
     static void burst(
         MotorState left,
         MotorState right,
@@ -73,14 +76,17 @@ struct Motors {
         rightState = right;
         apply();
 
-        burstStart = millis();
+        burstStart = Clock::now;
         burstDuration = duration;
+
         bursting = true;
         burstComplete = false;
     }
 
     static void update() {
-        if (bursting && millis() - burstStart >= burstDuration) {
+        if (bursting &&
+            Clock::elapsed(burstStart, burstDuration)) {
+
             bursting = false;
             burstComplete = true;
             stop();
