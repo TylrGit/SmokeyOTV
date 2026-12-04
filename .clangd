@@ -19,4 +19,5 @@ CompileFlags:
     - -DARDUINO_ARCH_RENESAS
     - -IC:/Users/robuc/Desktop/SmokeyOTV/libraries/Servo/src
     - -IC:/Users/robuc/Desktop/SmokeyOTV/libraries/Servo/src/renesas
+    - -IC:/Users/robuc/AppData/Local/Arduino15/packages/arduino/hardware/renesas_uno/1.6.0/libraries/Wire
     - -Wno-unknown-warning-option

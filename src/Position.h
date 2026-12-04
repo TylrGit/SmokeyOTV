@@ -18,13 +18,17 @@ struct Position {
 	}
 
 	inline static void update() {
-		xArr.add(Enes100.getX());
-		yArr.add(Enes100.getY());
-		angleArr.add(Enes100.getTheta());
+		x = Enes100.getX();
+		y = Enes100.getY();
+		angle = Enes100.getTheta();
 
-		x = xArr.average();
-		y = yArr.average();
-		angle = angleArr.average();
+// 		xArr.add(gotX);
+// 		yArr.add(gotY);
+// 		angleArr.add(gotAngle);
+//
+// 		x = xArr.average();
+// 		y = yArr.average();
+// 		angle = angleArr.average();
 	}
 
 	inline static void print() {

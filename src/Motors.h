@@ -1,18 +1,21 @@
 #pragma once
 
 struct Motors {
-	struct PinPair {
+    struct PinPair {
         int pos;
         int neg;
     };
 
-	enum MotorState {
+    enum MotorState {
         STOP,
         FORWARD,
         REVERSE
     };
 
     inline static PinPair TL, TR, BL, BR;
+
+    inline static MotorState leftState = STOP;
+    inline static MotorState rightState = STOP;
 
     static void init(
         PinPair TL,
@@ -25,76 +28,77 @@ struct Motors {
         Motors::BL = BL;
         Motors::BR = BR;
 
-        pinMode(Motors::TL.pos, OUTPUT);
-        pinMode(Motors::TL.neg, OUTPUT);
-        pinMode(Motors::TR.pos, OUTPUT);
-        pinMode(Motors::TR.neg, OUTPUT);
-        pinMode(Motors::BL.pos, OUTPUT);
-        pinMode(Motors::BL.neg, OUTPUT);
-        pinMode(Motors::BR.pos, OUTPUT);
-        pinMode(Motors::BR.neg, OUTPUT);
+        pinMode(TL.pos, OUTPUT);
+        pinMode(TL.neg, OUTPUT);
+        pinMode(TR.pos, OUTPUT);
+        pinMode(TR.neg, OUTPUT);
+        pinMode(BL.pos, OUTPUT);
+        pinMode(BL.neg, OUTPUT);
+        pinMode(BR.pos, OUTPUT);
+        pinMode(BR.neg, OUTPUT);
 
         stop();
     }
 
     static void rightSet(MotorState dir) {
-        switch (dir) {
-            case FORWARD:
-                digitalWrite(TR.pos, HIGH);
-                digitalWrite(TR.neg, LOW);
-
-                digitalWrite(BR.pos, HIGH);
-                digitalWrite(BR.neg, LOW);
-                break;
-
-            case REVERSE:
-                digitalWrite(TR.pos, LOW);
-                digitalWrite(TR.neg, HIGH);
-
-                digitalWrite(BR.pos, LOW);
-                digitalWrite(BR.neg, HIGH);
-                break;
-
-            case STOP:
-                digitalWrite(TR.pos, LOW);
-                digitalWrite(TR.neg, LOW);
-
-                digitalWrite(BR.pos, LOW);
-                digitalWrite(BR.neg, LOW);
-                break;
-        }
+        rightState = dir;
+        apply();
     }
 
     static void leftSet(MotorState dir) {
-        switch (dir) {
-            case FORWARD:
-                digitalWrite(TL.pos, HIGH);
-                digitalWrite(TL.neg, LOW);
-
-                digitalWrite(BL.pos, HIGH);
-                digitalWrite(BL.neg, LOW);
-                break;
-
-            case REVERSE:
-                digitalWrite(TL.pos, LOW);
-                digitalWrite(TL.neg, HIGH);
-
-                digitalWrite(BL.pos, LOW);
-                digitalWrite(BL.neg, HIGH);
-                break;
-
-            case STOP:
-                digitalWrite(TL.pos, LOW);
-                digitalWrite(TL.neg, LOW);
-
-                digitalWrite(BL.pos, LOW);
-                digitalWrite(BL.neg, LOW);
-                break;
-        }
+        leftState = dir;
+        apply();
     }
 
     static void stop() {
-        rightSet(STOP);
-        leftSet(STOP);
+        leftState = STOP;
+        rightState = STOP;
+        apply();
+    }
+
+    // Run both sides for a timed burst
+    static void burst(
+        MotorState left,
+        MotorState right,
+        unsigned long duration
+    ) {
+        leftSet(left);
+        rightSet(right);
+
+        delay(duration);
+
+        stop();
+    }
+
+private:
+
+    static void apply() {
+        drive(TL, leftState);
+        drive(BL, leftState);
+
+        drive(TR, rightState);
+        drive(BR, rightState);
+    }
+
+    static void drive(
+        const PinPair& motor,
+        MotorState dir
+    ) {
+        switch (dir) {
+            case FORWARD:
+                digitalWrite(motor.pos, HIGH);
+                digitalWrite(motor.neg, LOW);
+                break;
+
+            case REVERSE:
+                digitalWrite(motor.pos, LOW);
+                digitalWrite(motor.neg, HIGH);
+                break;
+
+            case STOP:
+                digitalWrite(motor.pos, LOW);
+                digitalWrite(motor.neg, LOW);
+                break;
+        }
     }
 };

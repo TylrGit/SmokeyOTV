@@ -66,6 +66,10 @@ struct MissionControl {
 
 		// Read limit switch
 		if (step == 0) {
+			// Remove - for testing
+			Enes100.println("Limit switch skipping...");
+			step++;
+
 			int orientation = SensorController::getOrientation();
 			if (orientation == -1) return;
 			missionOrientation(orientation);
@@ -74,6 +78,10 @@ struct MissionControl {
 
 		// Extinguish
 		if (step == 1) {
+			// Remove - for testing
+			Enes100.println("Extinguish skipping...");
+			step++;
+
 			extinguish();
 			step++;
 			return;
@@ -83,6 +91,7 @@ struct MissionControl {
 		if (step == 2) {
 			Enes100.println("Flame detection skipping...");
 			step++;
+
 			return;
 		}
 

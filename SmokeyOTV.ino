@@ -5,7 +5,6 @@
 #include "src/Motors.h"
 
 void setup() {
-
 	Position::init(1120); // Chiu Room: 1116 // Next door: 1120
 	Motors::init(
 		{A1, A0}, // TL
@@ -35,12 +34,8 @@ void loop() {
 	/*
 	 * Navigation & Mission Sequence
 	 */
-	if (Position::xArr.filled) {
-		Nav::doStep();
-		Position::print();
-	} else {
-		Enes100.println("Waiting for position data...");
-	}
-
-	delay(100);
+	Nav::doStep();
+	Position::print();
 }
+
+// if (Position::xArr.filled) {
